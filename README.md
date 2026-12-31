@@ -116,6 +116,7 @@ Prevention, detection, response — and the attack to test them.
 | 🛡️ [**SOC**](https://github.com/Yassinewex/SOC) | 🔵 respond | Where the alerts land, for triage |
 | 🎯 [**Red-Team-Lab**](https://github.com/Yassinewex/Red-Team-Lab) | 🔴 attack | Attacks the lab to test the defense |
 | 🎣 [**Phishing-Analyzer**](https://github.com/Yassinewex/Phishing-Analyzer) | 🔵 detect | Reads the phishing email that starts it all |
+| 🔐 [**DevSecOps-Pipeline**](https://github.com/Yassinewex/DevSecOps-Pipeline) | 🔵 | The same idea for code: blocks vulnerable code, deps and containers before release |
 | 🏢 [**Active Directory lab**](https://github.com/Yassinewex/Active-Directory-IIS-Lab) | 🎯 target | The network to attack and defend |
 
 **The loop:** Cloud-Guard hardens the cloud → if something is still open, Cloud-SOC detects the attack → the alert goes to
