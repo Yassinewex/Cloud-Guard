@@ -1,0 +1,16 @@
+[project]
+name = "cloud-guard"
+version = "1.0.0"
+description = "Scan an Azure account for misconfigurations and show how to fix them, before an attacker finds them."
+requires-python = ">=3.11"
+dependencies = ["PyYAML>=6.0"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
