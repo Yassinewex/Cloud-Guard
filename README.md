@@ -110,6 +110,7 @@ Prevention, detection, response — and the attack to test them.
 
 | Project | Side | Its part |
 |---|---|---|
+| 🚀 [**BreachGate**](https://github.com/Yassinewex/BreachGate) | 🔵 prevent | Attacks the running app like a hacker before launch — ship / don't-ship (DAST) |
 | 🛡️ **Cloud-Guard** | 🔵 prevent | Closes the open doors in the cloud **before** an attack |
 | ☁️ [**Cloud-SOC**](https://github.com/Yassinewex/Cloud-SOC) | 🔵 detect | Catches the attack in the logs **if** a door was left open |
 | 🔎 [**Detection-Lab**](https://github.com/Yassinewex/Detection-Lab) | 🔵 detect | The Windows detection rules |
