@@ -1,0 +1,16 @@
+id: AZ-SQL-001
+title: SQL firewall allows the whole internet
+severity: high
+service: SQL
+resource_type: Microsoft.Sql/servers/firewallRules
+benchmark: CIS Azure 4.1
+rationale: A rule from 0.0.0.0 to 255.255.255.255 lets any IP reach the database.
+match:
+  all:
+  - path: properties.startIpAddress
+    equals: 0.0.0.0
+  - path: properties.endIpAddress
+    equals: 255.255.255.255
+fix:
+  terraform: '# delete the rule; allow only your app or VNet'
+  cli: az sql server firewall-rule delete -g RG -s SERVER -n RULE

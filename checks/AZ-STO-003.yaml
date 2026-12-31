@@ -1,0 +1,15 @@
+id: AZ-STO-003
+title: Storage account accepts weak TLS
+severity: medium
+service: Storage
+resource_type: Microsoft.Storage/storageAccounts
+benchmark: CIS Azure 3.15
+rationale: TLS 1.0 and 1.1 are broken. Require TLS 1.2 or newer.
+match:
+  path: properties.minimumTlsVersion
+  in:
+  - TLS1_0
+  - TLS1_1
+fix:
+  terraform: min_tls_version = "TLS1_2"
+  cli: az storage account update -n NAME --min-tls-version TLS1_2

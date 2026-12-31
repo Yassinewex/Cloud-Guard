@@ -1,0 +1,13 @@
+id: AZ-KV-002
+title: Key Vault soft-delete is off
+severity: high
+service: Key Vault
+resource_type: Microsoft.KeyVault/vaults
+benchmark: CIS Azure 8.5
+rationale: With soft-delete off, a deleted secret cannot be recovered.
+match:
+  path: properties.enableSoftDelete
+  equals: false
+fix:
+  terraform: soft_delete_retention_days = 90
+  cli: '(recreate the vault: soft-delete cannot be turned on after creation)'

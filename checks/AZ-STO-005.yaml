@@ -1,0 +1,14 @@
+id: AZ-STO-005
+title: Storage account allows access-key authentication
+severity: medium
+service: Storage
+resource_type: Microsoft.Storage/storageAccounts
+benchmark: Azure Security Benchmark IM-1
+rationale: Shared keys cannot be scoped or rotated per user. Prefer Entra ID (RBAC) and turn shared-key
+  auth off.
+match:
+  path: properties.allowSharedKeyAccess
+  equals: true
+fix:
+  terraform: shared_access_key_enabled = false
+  cli: az storage account update -n NAME --allow-shared-key-access false

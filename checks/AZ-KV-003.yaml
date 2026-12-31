@@ -1,0 +1,18 @@
+id: AZ-KV-003
+title: Key Vault is open to every network
+severity: medium
+service: Key Vault
+resource_type: Microsoft.KeyVault/vaults
+benchmark: CIS Azure 8.6
+rationale: Public network access and an Allow default let the vault answer from any IP.
+match:
+  any:
+  - path: properties.publicNetworkAccess
+    equals: Enabled
+  - path: properties.networkAcls.defaultAction
+    equals: Allow
+fix:
+  terraform: 'public_network_access_enabled = false
+
+    network_acls { default_action = "Deny" }'
+  cli: az keyvault update -n NAME --public-network-access Disabled --default-action Deny

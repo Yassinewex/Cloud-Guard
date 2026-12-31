@@ -1,0 +1,23 @@
+id: AZ-NSG-002
+title: SSH (22) is open to the internet
+severity: high
+service: Network
+resource_type: Microsoft.Network/networkSecurityGroups
+benchmark: CIS Azure 6.2
+rationale: SSH from anywhere invites brute force. Limit the source to known addresses or a bastion.
+match:
+  for_any:
+    path: properties.securityRules
+    match:
+      all:
+      - path: properties.access
+        equals: Allow
+      - path: properties.direction
+        equals: Inbound
+      - path: properties.sourceAddressPrefix
+        internet: true
+      - path: properties.destinationPortRange
+        covers_port: 22
+fix:
+  terraform: '# scope source_address_prefix to your admin range'
+  cli: az network nsg rule update --nsg-name NSG -n RULE --source-address-prefixes 10.0.0.0/24

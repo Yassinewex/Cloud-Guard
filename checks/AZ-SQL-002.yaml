@@ -1,0 +1,14 @@
+id: AZ-SQL-002
+title: SQL server is reachable from the public internet
+severity: medium
+service: SQL
+resource_type: Microsoft.Sql/servers
+benchmark: CIS Azure 4.1.2
+rationale: Public network access on the server means it is exposed before any firewall rule. Prefer a
+  private endpoint.
+match:
+  path: properties.publicNetworkAccess
+  equals: Enabled
+fix:
+  terraform: public_network_access_enabled = false
+  cli: az sql server update -n NAME -g RG --set publicNetworkAccess=Disabled

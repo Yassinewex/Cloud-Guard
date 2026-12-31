@@ -1,0 +1,23 @@
+id: AZ-NSG-003
+title: A rule opens every port to the internet
+severity: critical
+service: Network
+resource_type: Microsoft.Network/networkSecurityGroups
+benchmark: CIS Azure 6.5
+rationale: An inbound Allow from the internet to all ports (*) exposes every service on the subnet.
+match:
+  for_any:
+    path: properties.securityRules
+    match:
+      all:
+      - path: properties.access
+        equals: Allow
+      - path: properties.direction
+        equals: Inbound
+      - path: properties.sourceAddressPrefix
+        internet: true
+      - path: properties.destinationPortRange
+        equals: '*'
+fix:
+  terraform: '# never allow * from the internet; open only the ports you serve'
+  cli: az network nsg rule delete --nsg-name NSG -n RULE

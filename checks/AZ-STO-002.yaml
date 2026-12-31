@@ -1,0 +1,13 @@
+id: AZ-STO-002
+title: Storage account is reachable over plain HTTP
+severity: high
+service: Storage
+resource_type: Microsoft.Storage/storageAccounts
+benchmark: CIS Azure 3.1
+rationale: Without HTTPS-only, data and the access key can be read on the wire.
+match:
+  path: properties.supportsHttpsTrafficOnly
+  equals: false
+fix:
+  terraform: enable_https_traffic_only = true
+  cli: az storage account update -n NAME --https-only true

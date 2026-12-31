@@ -1,0 +1,14 @@
+id: AZ-IAM-002
+title: Entra security defaults (free MFA) are off
+severity: high
+service: Identity
+resource_type: Microsoft.Entra/securityDefaults
+benchmark: CIS Azure 1.1.1
+rationale: Security defaults turn on MFA for everyone at no cost. With them off, a stolen password is
+  enough to sign in.
+match:
+  path: properties.isEnabled
+  equals: false
+fix:
+  terraform: '# in Entra admin center: Properties > Manage security defaults > Enabled'
+  cli: (enable in the Entra portal, or deploy Conditional Access requiring MFA)

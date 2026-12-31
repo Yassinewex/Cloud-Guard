@@ -1,0 +1,24 @@
+id: AZ-NSG-001
+title: RDP (3389) is open to the internet
+severity: critical
+service: Network
+resource_type: Microsoft.Network/networkSecurityGroups
+benchmark: CIS Azure 6.1
+rationale: RDP straight from the internet is the front door for password spraying and ransomware. Use
+  a bastion or a VPN.
+match:
+  for_any:
+    path: properties.securityRules
+    match:
+      all:
+      - path: properties.access
+        equals: Allow
+      - path: properties.direction
+        equals: Inbound
+      - path: properties.sourceAddressPrefix
+        internet: true
+      - path: properties.destinationPortRange
+        covers_port: 3389
+fix:
+  terraform: '# remove the rule, or set source_address_prefix to your VPN range'
+  cli: az network nsg rule delete --nsg-name NSG -n RULE

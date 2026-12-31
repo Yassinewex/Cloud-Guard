@@ -1,0 +1,16 @@
+id: AZ-MON-001
+title: Subscription activity log has no retention
+severity: low
+service: Monitor
+resource_type: Microsoft.Insights/logProfiles
+benchmark: CIS Azure 5.1.2
+rationale: Without a log profile that keeps the activity log, you lose the record of who changed what.
+match:
+  any:
+  - path: properties.retentionPolicy.enabled
+    not_equals: true
+  - path: properties.retentionPolicy.days
+    lt: 90
+fix:
+  terraform: '# send the activity log to a workspace kept at least 90 days'
+  cli: az monitor diagnostic-settings subscription create ...

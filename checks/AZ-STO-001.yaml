@@ -1,0 +1,14 @@
+id: AZ-STO-001
+title: Storage account allows public blob access
+severity: critical
+service: Storage
+resource_type: Microsoft.Storage/storageAccounts
+benchmark: CIS Azure 3.7
+rationale: Anyone on the internet can read blobs without a key. This is the most common cause of leaked
+  cloud data.
+match:
+  path: properties.allowBlobPublicAccess
+  equals: true
+fix:
+  terraform: allow_nested_items_to_be_public = false
+  cli: az storage account update -n NAME --allow-blob-public-access false

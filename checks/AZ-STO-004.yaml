@@ -1,0 +1,14 @@
+id: AZ-STO-004
+title: Storage account is open to every network
+severity: medium
+service: Storage
+resource_type: Microsoft.Storage/storageAccounts
+benchmark: CIS Azure 3.8
+rationale: The default network rule is Allow, so the account answers from any IP. Deny by default and
+  allow only known networks.
+match:
+  path: properties.networkAcls.defaultAction
+  equals: Allow
+fix:
+  terraform: network_rules { default_action = "Deny" }
+  cli: az storage account update -n NAME --default-action Deny

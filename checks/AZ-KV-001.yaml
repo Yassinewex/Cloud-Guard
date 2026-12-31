@@ -1,0 +1,14 @@
+id: AZ-KV-001
+title: Key Vault has no purge protection
+severity: high
+service: Key Vault
+resource_type: Microsoft.KeyVault/vaults
+benchmark: CIS Azure 8.4
+rationale: Without purge protection, a deleted key or secret can be wiped for good by anyone with rights,
+  on purpose or by mistake.
+match:
+  path: properties.enablePurgeProtection
+  not_equals: true
+fix:
+  terraform: purge_protection_enabled = true
+  cli: az keyvault update -n NAME --enable-purge-protection true

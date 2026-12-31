@@ -1,0 +1,19 @@
+id: AZ-IAM-001
+title: A user has the Owner role at the subscription
+severity: high
+service: Identity
+resource_type: Microsoft.Authorization/roleAssignments
+benchmark: Azure Security Benchmark PA-7
+rationale: A standing Owner on the whole subscription is a huge blast radius. Use least privilege and
+  PIM for just-in-time admin.
+match:
+  all:
+  - path: properties.roleDefinitionName
+    equals: Owner
+  - path: properties.principalType
+    equals: User
+  - path: properties.scope
+    contains: /subscriptions/
+fix:
+  terraform: '# grant a narrower role at a resource-group scope, or use PIM'
+  cli: az role assignment delete --assignee USER --role Owner --scope /subscriptions/SUB
