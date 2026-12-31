@@ -1,0 +1,115 @@
+[
+  {
+    "type": "Microsoft.Storage/storageAccounts",
+    "name": "northbankdata",
+    "location": "westeurope",
+    "properties": {
+      "allowBlobPublicAccess": true,
+      "supportsHttpsTrafficOnly": false,
+      "minimumTlsVersion": "TLS1_0",
+      "allowSharedKeyAccess": true,
+      "networkAcls": { "defaultAction": "Allow" }
+    }
+  },
+  {
+    "type": "Microsoft.Storage/storageAccounts",
+    "name": "northbanklogs",
+    "location": "westeurope",
+    "properties": {
+      "allowBlobPublicAccess": false,
+      "supportsHttpsTrafficOnly": true,
+      "minimumTlsVersion": "TLS1_2",
+      "allowSharedKeyAccess": true,
+      "networkAcls": { "defaultAction": "Allow" }
+    }
+  },
+  {
+    "type": "Microsoft.KeyVault/vaults",
+    "name": "kv-northbank",
+    "location": "westeurope",
+    "properties": {
+      "enableSoftDelete": false,
+      "publicNetworkAccess": "Enabled",
+      "networkAcls": { "defaultAction": "Allow" }
+    }
+  },
+  {
+    "type": "Microsoft.Network/networkSecurityGroups",
+    "name": "nsg-web",
+    "location": "westeurope",
+    "properties": {
+      "securityRules": [
+        {
+          "name": "allow-rdp",
+          "properties": {
+            "access": "Allow", "direction": "Inbound",
+            "sourceAddressPrefix": "Internet", "destinationPortRange": "3389"
+          }
+        },
+        {
+          "name": "allow-https",
+          "properties": {
+            "access": "Allow", "direction": "Inbound",
+            "sourceAddressPrefix": "Internet", "destinationPortRange": "443"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "type": "Microsoft.Network/networkSecurityGroups",
+    "name": "nsg-admin",
+    "location": "westeurope",
+    "properties": {
+      "securityRules": [
+        {
+          "name": "allow-ssh",
+          "properties": {
+            "access": "Allow", "direction": "Inbound",
+            "sourceAddressPrefix": "0.0.0.0/0", "destinationPortRange": "22"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "type": "Microsoft.Sql/servers",
+    "name": "sql-northbank",
+    "location": "westeurope",
+    "properties": { "publicNetworkAccess": "Enabled" }
+  },
+  {
+    "type": "Microsoft.Sql/servers/firewallRules",
+    "name": "sql-northbank/AllowAll",
+    "location": "westeurope",
+    "properties": { "startIpAddress": "0.0.0.0", "endIpAddress": "255.255.255.255" }
+  },
+  {
+    "type": "Microsoft.Authorization/roleAssignments",
+    "name": "ra-amine-owner",
+    "location": "global",
+    "properties": {
+      "roleDefinitionName": "Owner",
+      "principalType": "User",
+      "scope": "/subscriptions/00000000-0000-0000-0000-000000000000"
+    }
+  },
+  {
+    "type": "Microsoft.Entra/securityDefaults",
+    "name": "securityDefaults",
+    "location": "global",
+    "properties": { "isEnabled": false }
+  },
+  {
+    "type": "Microsoft.Insights/logProfiles",
+    "name": "default",
+    "location": "global",
+    "properties": { "retentionPolicy": { "enabled": false, "days": 0 } }
+  },
+  {
+    "type": "Microsoft.Compute/virtualMachines",
+    "name": "vm-jumpbox",
+    "location": "westeurope",
+    "properties": { "note": "a clean resource, so the scan should say nothing about it" }
+  }
+]

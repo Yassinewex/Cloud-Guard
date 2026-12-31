@@ -1,0 +1,117 @@
+{
+  "file": "insecure.json",
+  "score": 0,
+  "grade": "F",
+  "resources": 11,
+  "checks": 16,
+  "counts": {
+    "critical": 2,
+    "high": 7,
+    "medium": 7,
+    "low": 1
+  },
+  "findings": [
+    {
+      "severity": "critical",
+      "check": "AZ-NSG-001",
+      "resource": "nsg-web",
+      "title": "RDP (3389) is open to the internet"
+    },
+    {
+      "severity": "critical",
+      "check": "AZ-STO-001",
+      "resource": "northbankdata",
+      "title": "Storage account allows public blob access"
+    },
+    {
+      "severity": "high",
+      "check": "AZ-IAM-001",
+      "resource": "ra-amine-owner",
+      "title": "A user has the Owner role at the subscription"
+    },
+    {
+      "severity": "high",
+      "check": "AZ-IAM-002",
+      "resource": "securityDefaults",
+      "title": "Entra security defaults (free MFA) are off"
+    },
+    {
+      "severity": "high",
+      "check": "AZ-KV-001",
+      "resource": "kv-northbank",
+      "title": "Key Vault has no purge protection"
+    },
+    {
+      "severity": "high",
+      "check": "AZ-KV-002",
+      "resource": "kv-northbank",
+      "title": "Key Vault soft-delete is off"
+    },
+    {
+      "severity": "high",
+      "check": "AZ-NSG-002",
+      "resource": "nsg-admin",
+      "title": "SSH (22) is open to the internet"
+    },
+    {
+      "severity": "high",
+      "check": "AZ-SQL-001",
+      "resource": "sql-northbank/AllowAll",
+      "title": "SQL firewall allows the whole internet"
+    },
+    {
+      "severity": "high",
+      "check": "AZ-STO-002",
+      "resource": "northbankdata",
+      "title": "Storage account is reachable over plain HTTP"
+    },
+    {
+      "severity": "medium",
+      "check": "AZ-KV-003",
+      "resource": "kv-northbank",
+      "title": "Key Vault is open to every network"
+    },
+    {
+      "severity": "medium",
+      "check": "AZ-SQL-002",
+      "resource": "sql-northbank",
+      "title": "SQL server is reachable from the public internet"
+    },
+    {
+      "severity": "medium",
+      "check": "AZ-STO-003",
+      "resource": "northbankdata",
+      "title": "Storage account accepts weak TLS"
+    },
+    {
+      "severity": "medium",
+      "check": "AZ-STO-004",
+      "resource": "northbankdata",
+      "title": "Storage account is open to every network"
+    },
+    {
+      "severity": "medium",
+      "check": "AZ-STO-004",
+      "resource": "northbanklogs",
+      "title": "Storage account is open to every network"
+    },
+    {
+      "severity": "medium",
+      "check": "AZ-STO-005",
+      "resource": "northbankdata",
+      "title": "Storage account allows access-key authentication"
+    },
+    {
+      "severity": "medium",
+      "check": "AZ-STO-005",
+      "resource": "northbanklogs",
+      "title": "Storage account allows access-key authentication"
+    },
+    {
+      "severity": "low",
+      "check": "AZ-MON-001",
+      "resource": "default",
+      "title": "Subscription activity log has no retention"
+    }
+  ]
+}

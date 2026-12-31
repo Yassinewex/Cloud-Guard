@@ -1,0 +1,104 @@
+[
+  {
+    "type": "Microsoft.Storage/storageAccounts",
+    "name": "northbankdata",
+    "location": "westeurope",
+    "properties": {
+      "allowBlobPublicAccess": false,
+      "supportsHttpsTrafficOnly": true,
+      "minimumTlsVersion": "TLS1_2",
+      "allowSharedKeyAccess": false,
+      "networkAcls": { "defaultAction": "Deny" }
+    }
+  },
+  {
+    "type": "Microsoft.Storage/storageAccounts",
+    "name": "northbanklogs",
+    "location": "westeurope",
+    "properties": {
+      "allowBlobPublicAccess": false,
+      "supportsHttpsTrafficOnly": true,
+      "minimumTlsVersion": "TLS1_2",
+      "allowSharedKeyAccess": false,
+      "networkAcls": { "defaultAction": "Deny" }
+    }
+  },
+  {
+    "type": "Microsoft.KeyVault/vaults",
+    "name": "kv-northbank",
+    "location": "westeurope",
+    "properties": {
+      "enableSoftDelete": true,
+      "enablePurgeProtection": true,
+      "publicNetworkAccess": "Disabled",
+      "networkAcls": { "defaultAction": "Deny" }
+    }
+  },
+  {
+    "type": "Microsoft.Network/networkSecurityGroups",
+    "name": "nsg-web",
+    "location": "westeurope",
+    "properties": {
+      "securityRules": [
+        {
+          "name": "allow-rdp-from-bastion",
+          "properties": {
+            "access": "Allow", "direction": "Inbound",
+            "sourceAddressPrefix": "10.0.1.0/24", "destinationPortRange": "3389"
+          }
+        },
+        {
+          "name": "allow-https",
+          "properties": {
+            "access": "Allow", "direction": "Inbound",
+            "sourceAddressPrefix": "Internet", "destinationPortRange": "443"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "type": "Microsoft.Network/networkSecurityGroups",
+    "name": "nsg-admin",
+    "location": "westeurope",
+    "properties": {
+      "securityRules": [
+        {
+          "name": "allow-ssh-from-admin",
+          "properties": {
+            "access": "Allow", "direction": "Inbound",
+            "sourceAddressPrefix": "10.0.2.0/24", "destinationPortRange": "22"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "type": "Microsoft.Sql/servers",
+    "name": "sql-northbank",
+    "location": "westeurope",
+    "properties": { "publicNetworkAccess": "Disabled" }
+  },
+  {
+    "type": "Microsoft.Authorization/roleAssignments",
+    "name": "ra-amine-reader",
+    "location": "global",
+    "properties": {
+      "roleDefinitionName": "Reader",
+      "principalType": "Group",
+      "scope": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-northbank"
+    }
+  },
+  {
+    "type": "Microsoft.Entra/securityDefaults",
+    "name": "securityDefaults",
+    "location": "global",
+    "properties": { "isEnabled": true }
+  },
+  {
+    "type": "Microsoft.Insights/logProfiles",
+    "name": "default",
+    "location": "global",
+    "properties": { "retentionPolicy": { "enabled": true, "days": 90 } }
+  }
+]
